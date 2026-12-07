@@ -105,6 +105,8 @@ class Config:
         f"{_GOOGLE_SCOPE_PREFIX}.health_metrics_and_measurements.readonly",
         f"{_GOOGLE_SCOPE_PREFIX}.sleep.readonly",
         f"{_GOOGLE_SCOPE_PREFIX}.profile.readonly",
+        # Paired devices: battery level and last sync time.
+        f"{_GOOGLE_SCOPE_PREFIX}.settings.readonly",
     ]
 
     # Victoria Metrics settings (secrets - from mounted files or env vars)

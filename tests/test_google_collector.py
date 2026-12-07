@@ -614,3 +614,32 @@ def test_devices_without_settings_scope_return_empty(collector):
     )
 
     assert collector.get_device_info() == []
+
+
+@responses.activate
+def test_devices_map_battery_and_last_sync(collector):
+    responses.add(
+        responses.GET,
+        f"{Config.GOOGLE_API_BASE_URL}/users/me/pairedDevices",
+        json={
+            "pairedDevices": [
+                {
+                    "name": "users/me/pairedDevices/123",
+                    "deviceType": "TRACKER",
+                    "deviceVersion": "Fitbit Air",
+                    "batteryStatus": "High",
+                    "batteryLevel": 87,
+                    "lastSyncTime": "2026-03-10T08:15:00Z",
+                }
+            ]
+        },
+    )
+
+    assert collector.get_device_info() == [
+        {
+            "device_id": "123",
+            "device_type": "Fitbit Air",
+            "battery_percent": 87,
+            "last_sync": datetime(2026, 3, 10, 8, 15, tzinfo=UTC),
+        }
+    ]

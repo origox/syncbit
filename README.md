@@ -50,7 +50,7 @@ Sleep is attributed to the date you woke up.
 - `fitbit_steps_intraday`, `fitbit_distance_intraday`, `fitbit_calories_intraday`, `fitbit_heart_rate_intraday`
 
 ### Device Information
-- `fitbit_device_battery_percent`, `fitbit_device_last_sync_timestamp`. These require the optional `googlehealth.settings.readonly` scope, which SyncBit does not request yet, so they are currently empty.
+- `fitbit_device_battery_percent`, `fitbit_device_last_sync_timestamp` (labels `device_id`, `device_type`). These need the `googlehealth.settings.readonly` scope. A token granted before 4.2 lacks it: re-run `--authorize` and tick every permission, or the metrics stay empty.
 
 > **Upgrading from 3.x:** metrics written before 4.0.0 are labelled `device="charge6"`. Dashboards that filter on `device` should use `device=~"charge6|fitbit_air"` or drop the filter.
 
@@ -62,13 +62,14 @@ Sleep is attributed to the date you woke up.
    - **Google Auth Platform**:
      - [Branding](https://console.cloud.google.com/auth/branding): app name and contact emails
      - [Audience](https://console.cloud.google.com/auth/audience): User type **External**. Add yourself as a test user, or **Publish app**.
-     - [Data Access](https://console.cloud.google.com/auth/scopes): add the four `googlehealth.*.readonly` scopes listed below
+     - [Data Access](https://console.cloud.google.com/auth/scopes): add the five `googlehealth.*.readonly` scopes listed below
      - [Clients](https://console.cloud.google.com/auth/clients): a **Web application** client with redirect URI `http://localhost:8080/callback`. Note the client ID and secret; Google shows the secret only once.
    - Scopes requested:
      - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly`
      - `https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly`
      - `https://www.googleapis.com/auth/googlehealth.sleep.readonly`
      - `https://www.googleapis.com/auth/googlehealth.profile.readonly`
+     - `https://www.googleapis.com/auth/googlehealth.settings.readonly` (paired devices: battery, last sync)
 
 2. **Victoria Metrics** with the Prometheus import API (`/api/v1/import/prometheus`) and basic-auth credentials
 

@@ -669,8 +669,9 @@ class GoogleHealthCollector:
     def get_device_info(self) -> list[DeviceInfo]:
         """Return the state of each paired device.
 
-        Requires the optional `googlehealth.settings.readonly` scope. Without
-        it the API answers 403 and this returns an empty list.
+        Requires the `googlehealth.settings.readonly` scope. A token granted
+        before that scope was requested gets a 403, and this returns an empty
+        list.
         """
         try:
             body = self._request("GET", "pairedDevices", params={"pageSize": 100})
@@ -693,14 +694,21 @@ class GoogleHealthCollector:
 
         devices: list[DeviceInfo] = []
         for device in body.get("pairedDevices", []):
-            # Shape not yet observed on a live account; read defensively.
+            # Documented PairedDevice fields; not yet observed on a live
+            # account, so read defensively.
             info: DeviceInfo = {
                 "device_id": device.get("name", "unknown").rsplit("/", 1)[-1],
-                "device_type": device.get("displayName", "unknown"),
+                "device_type": device.get("deviceVersion", device.get("displayName", "unknown")),
             }
-            battery = _num(device.get("batteryPercentage", device.get("batteryLevel")))
+            battery = _num(device.get("batteryLevel", device.get("batteryPercentage")))
             if battery is not None:
                 info["battery_percent"] = battery
+            last_sync = device.get("lastSyncTime")
+            if last_sync:
+                try:
+                    info["last_sync"] = datetime.fromisoformat(last_sync.replace("Z", "+00:00"))
+                except ValueError:
+                    logger.debug(f"Unparseable lastSyncTime: {last_sync!r}")
             devices.append(info)
         return devices
 
