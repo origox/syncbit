@@ -75,7 +75,7 @@ The scheduler, writer and sync state depend only on the `HealthDataCollector` pr
 | sleep | `dataPoints` list filtered on `civil_end_time` | Sessions summed per wake-up date |
 | intraday steps / distance / calories / heart-rate | `dataPoints:rollUp` with a fixed `windowSize` | One request per resource per day |
 | membership start (backfill start) | `users/me/profile` | |
-| paired devices | `users/me/pairedDevices` | Needs `googlehealth.settings.readonly` (not requested) |
+| paired devices | `users/me/pairedDevices` | Needs `googlehealth.settings.readonly`; 403 (empty list) on older tokens |
 
 **Chunking.** `get_historical_data` splits a range into chunks of 14 days, the smallest maximum range among the rollup types. Each chunk costs one request per data type (13 with every metric enabled), regardless of how many days it holds.
 
@@ -241,7 +241,6 @@ Dependencies are installed into an isolated prefix in the builder stage and copi
 
 ## Future Considerations
 
-- **Device metrics:** request `googlehealth.settings.readonly` to populate battery and last-sync metrics.
 - **Time zone:** the image has no tzdata, so day boundaries are UTC. Adding `tzdata` and `TZ` would align them with the user's day.
 - **Victoria Metrics cache:** after backfilling historical data, call `/internal/resetRollupResultCache` so dashboards don't serve stale empty results.
 - **Multi-user:** one collector, token file and state file per user; the per-user quota makes this scale linearly.

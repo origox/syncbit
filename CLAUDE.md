@@ -45,7 +45,7 @@ Verified against a live account; several contradict the published reference:
 - Daily-summary list filters need a **snake_case** prefix: `daily_resting_heart_rate.date >= "YYYY-MM-DD"`. The documented camelCase prefix is rejected.
 - `daily-*` types reject `dailyRollUp`; use a date-filtered `list`.
 - Identity is `users/me/identity`; `users/me:getIdentity` 404s.
-- Paired devices need `googlehealth.settings.readonly`, which is not requested, so device metrics are empty.
+- Paired devices need `googlehealth.settings.readonly` (requested since 4.2). Tokens from before that get 403 and empty device metrics until re-authorized.
 - `rollUp` intermittently omits zero-valued windows; totals are unaffected.
 - No `Retry-After` on 429 is documented; default wait is 60 s.
 - Users can untick scopes on the consent screen; the token is then valid but partial and the affected types return 403 `MISSING_OAUTH_SCOPE`.
