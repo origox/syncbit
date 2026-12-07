@@ -1,3 +1,10 @@
+## [4.2.0](https://github.com/origox/syncbit/compare/v4.1.1...v4.2.0) (2026-12-07)
+
+
+### Features
+
+* **devices:** request googlehealth.settings.readonly for battery metrics ([#71](https://github.com/origox/syncbit/issues/71)) ([145e10a](https://github.com/origox/syncbit/commit/145e10ab4b0e15029779abae0baf3f6981d42ef2))
+
 ## [4.1.1](https://github.com/origox/syncbit/compare/v4.1.0...v4.1.1) (2026-11-23)
 
 
