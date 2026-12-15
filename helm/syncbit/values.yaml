@@ -12,7 +12,7 @@ image:
   # -- Image pull policy
   pullPolicy: IfNotPresent
   # -- Overrides the image tag whose default is the chart appVersion
-  tag: ""
+  tag: "@sha256:577e23996fb919230150c43d355647c76bb477ef81129574eaedd0a11e180c40"
 
 # -- Image pull secrets for private registries
 imagePullSecrets: []
