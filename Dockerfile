@@ -1,5 +1,5 @@
 # Build stage: Install dependencies
-FROM python:3.14-alpine AS builder
+FROM python:3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193 AS builder
 
 # Install build dependencies
 RUN apk add --no-cache \
@@ -21,7 +21,7 @@ RUN pip install --no-cache-dir --upgrade "pip>=26.1" "wheel>=0.46.2" "setuptools
 
 # Runtime stage: Minimal production image. CI rebuilds this stage without cache
 # (no-cache-filters in the workflows), so keep the name in sync.
-FROM python:3.14-alpine AS runtime
+FROM python:3.14-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193 AS runtime
 
 # Install runtime dependencies only, then upgrade every alpine package so
 # security fixes published after the base image was built are picked up

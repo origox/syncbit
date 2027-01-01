@@ -20,17 +20,6 @@
     },
     {
       customType: "regex",
-      description: "Update Python version in Dockerfile",
-      fileMatch: ["^Dockerfile$"],
-      matchStrings: [
-        "FROM python:(?<currentValue>\\d+\\.\\d+)-alpine",
-      ],
-      depNameTemplate: "python",
-      datasourceTemplate: "docker",
-      versioningTemplate: "docker"
-    },
-    {
-      customType: "regex",
       description: "Update Python version in devbox.json",
       fileMatch: ["^devbox\\.json$"],
       matchStrings: [
