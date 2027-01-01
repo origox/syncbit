@@ -108,12 +108,13 @@ jobs:
             type=semver,pattern={{major}},value=${{ needs.release.outputs.new_release_version }}
             type=raw,value=latest
 
-      - name: Build and push Docker image
+      # Load the image locally, so the exact image that was scanned gets pushed
+      - name: Build Docker image
         uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
         with:
           context: .
           platforms: linux/amd64
-          push: true
+          load: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           # Always rerun `apk upgrade`; a cached layer would miss new security fixes
@@ -121,8 +122,25 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Scan image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ghcr.io/${{ github.repository }}:${{ needs.release.outputs.new_release_version }}
+          format: 'table'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'  # Publish nothing if critical/high vulnerabilities are found
+
+      - name: Push Docker image
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          while IFS= read -r tag; do
+            if [ -n "$tag" ]; then docker push "$tag"; fi
+          done <<< "$IMAGE_TAGS"
+
+  # Waits for the image, so a chart never points to an image that was not published
   helm-publish:
-    needs: release
+    needs: [release, docker-build]
     if: needs.release.outputs.new_release_version != ''
     runs-on: ubuntu-latest
     permissions:
