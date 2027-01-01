@@ -1,6 +1,7 @@
 [tool.black]
 line-length = 100
-target-version = ['py311']
+# Oldest Python in use (devbox), not the image's: newer syntax would break it
+target-version = ['py313']
 include = '\.pyi?$'
 extend-exclude = '''
 /(
@@ -15,7 +16,7 @@ extend-exclude = '''
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py313"
 
 # Exclude directories
 exclude = [

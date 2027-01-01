@@ -43,19 +43,20 @@
       pinDigests: true,
     },
     {
-      description: 'Python Docker images - update automatically',
-      matchPackageNames: [
+      description: 'Python in the image and in CI - upgrade together, so tests run on the deployed version',
+      matchDepNames: [
         'python',
       ],
-      matchDatasources: [
-        'docker',
+      matchManagers: [
+        'dockerfile',
+        'github-actions',
       ],
       // Keep digest updates in their own branch, so a pending 3.x upgrade cannot block them
       matchUpdateTypes: [
         'major',
         'minor',
       ],
-      groupName: 'Python Docker version',
+      groupName: 'Python version',
       semanticCommitScope: 'python',
       semanticCommitType: 'feat',
     },
