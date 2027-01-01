@@ -66,7 +66,7 @@ When a response shape is uncertain, run `scripts/probe_google_health.py` rather 
 ### Renovate Configuration
 
 **Python Version Strategy:**
-- Docker images (`Dockerfile`): Auto-update when available
+- Docker images (`Dockerfile`) and CI (`test.yml`): same version, upgraded together in one Renovate PR
 - Devbox packages (`devbox.json`): Require manual approval via Dependency Dashboard
 - Reason: nixpkgs lags behind Docker Hub by weeks (e.g., `python314` package unavailable when Docker image exists)
 
