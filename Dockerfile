@@ -19,8 +19,9 @@ RUN pip install --no-cache-dir --upgrade "pip>=26.1" "wheel>=0.46.2" "setuptools
     pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 
-# Runtime stage: Minimal production image
-FROM python:3.14-alpine
+# Runtime stage: Minimal production image. CI rebuilds this stage without cache
+# (no-cache-filters in the workflows), so keep the name in sync.
+FROM python:3.14-alpine AS runtime
 
 # Install runtime dependencies only, then upgrade every alpine package so
 # security fixes published after the base image was built are picked up

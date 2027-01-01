@@ -1,3 +1,10 @@
+## [4.2.1](https://github.com/origox/syncbit/compare/v4.2.0...v4.2.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **docker:** rebuild the runtime stage so alpine fixes are not cached away ([#73](https://github.com/origox/syncbit/issues/73)) ([aac0eec](https://github.com/origox/syncbit/commit/aac0eecf9e6e7a3acd26322f00c4a09ea7e48a60))
+
 ## [4.2.0](https://github.com/origox/syncbit/compare/v4.1.1...v4.2.0) (2026-12-07)
 
 
