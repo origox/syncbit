@@ -59,6 +59,8 @@ jobs:
           context: .
           load: true
           tags: ${{ env.IMAGE_NAME }}:scan
+          # Always rerun `apk upgrade`; a cached layer would miss new security fixes
+          no-cache-filters: runtime
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -158,6 +160,8 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          # Always rerun `apk upgrade`; a cached layer would miss new security fixes
+          no-cache-filters: runtime
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
