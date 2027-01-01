@@ -29,6 +29,10 @@
       matchManagers: [
         'github-actions',
       ],
+      // Only `uses:`. Tool versions such as helm's are plain inputs without a digest
+      matchDepTypes: [
+        'action',
+      ],
       pinDigests: true,
     },
     {
@@ -45,6 +49,11 @@
       ],
       matchDatasources: [
         'docker',
+      ],
+      // Keep digest updates in their own branch, so a pending 3.x upgrade cannot block them
+      matchUpdateTypes: [
+        'major',
+        'minor',
       ],
       groupName: 'Python Docker version',
       semanticCommitScope: 'python',
