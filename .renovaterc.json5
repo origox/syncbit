@@ -18,6 +18,13 @@
   rangeStrategy: 'pin',
   packageRules: [
     {
+      description: 'Never pin our own image in the chart: its tag must follow appVersion',
+      matchPackageNames: [
+        'ghcr.io/origox/syncbit',
+      ],
+      enabled: false,
+    },
+    {
       description: 'Pin GitHub Actions to SHA',
       matchManagers: [
         'github-actions',
